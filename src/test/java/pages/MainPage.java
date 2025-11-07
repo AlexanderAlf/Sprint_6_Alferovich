@@ -78,3 +78,5 @@ public class MainPage {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", bottomButton);
     }
 }
+
+//внёс сюда изменение, чтобы запушить в другую ветку
