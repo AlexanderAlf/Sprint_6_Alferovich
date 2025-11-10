@@ -32,10 +32,6 @@ public enum FAQ {
         return index;
     }
 
-    public String getQuestion() {
-        return question;
-    }
-
     public String getAnswer() {
         return answer;
     }

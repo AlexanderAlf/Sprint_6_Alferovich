@@ -18,8 +18,8 @@ public class MainPage {
     private final String answerLocator = "//div[@id='accordion__panel-%d']/p";
 
     // Локаторы для кнопок "Заказать"
-    private final By topOrderButton = By.xpath("/html/body/div/div/div/div[1]/div[2]/button[1]");
-    private final By bottomOrderButton = By.xpath("/html/body/div/div/div/div[4]/div[2]/div[5]/button");
+    private final By topOrderButton = By.xpath("//button[text()='Заказать' and @class='Button_Button__ra12g']");
+    private final By bottomOrderButton = By.xpath("//div[contains(@class, 'Home_FinishButton')]//button[text()='Заказать']");
 
     public MainPage(WebDriver driver) {
         this.driver = driver;
@@ -61,14 +61,14 @@ public class MainPage {
 
     // Методы для флоу заказа
     public void clickTopOrderButton() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.elementToBeClickable(topOrderButton));
         driver.findElement(topOrderButton).click();
     }
 
     public void clickBottomOrderButton() {
         scrollToBottomOrderButton();
-        new WebDriverWait(driver, Duration.ofSeconds(10))
+        new WebDriverWait(driver, Duration.ofSeconds(3))
                 .until(ExpectedConditions.elementToBeClickable(bottomOrderButton));
         driver.findElement(bottomOrderButton).click();
     }
