@@ -10,6 +10,7 @@ import pages.MainPage;
 import pages.OrderPage;
 import testdata.OrderData;
 import testdata.OrderEntryPoint;
+import utils.DateUtils;
 
 import java.util.stream.Stream;
 
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Тесты заказа самоката")
 public class OrderTest extends BaseTest {
-
+//два набора тестовых данных
     private static Stream<Arguments> provideOrderData() {
         return Stream.of(
                 Arguments.of(new OrderData(
@@ -27,7 +28,7 @@ public class OrderTest extends BaseTest {
                         "МестоИзТеста",
                         "Сокольники",
                         "+79179179007",
-                        "08.11.2025",
+                        DateUtils.getDateForOrder(),
                         "двое суток",
                         "black",
                         "Альферович"
@@ -38,7 +39,7 @@ public class OrderTest extends BaseTest {
                         "МестоИзТеста",
                         "Сокольники",
                         "+79179179006",
-                        "09.11.2025",
+                        DateUtils.getFutureDate(4),
                         "двое суток",
                         "grey",
                         "АльферовичДва"
@@ -54,7 +55,7 @@ public class OrderTest extends BaseTest {
                         "МестоИзТеста",
                         "Сокольники",
                         "+79179179007",
-                        "08.11.2025",
+                        DateUtils.getDateForOrder(),
                         "двое суток",
                         "black",
                         "Альферович"
@@ -65,7 +66,7 @@ public class OrderTest extends BaseTest {
                         "МестоИзТеста",
                         "Сокольники",
                         "+79179179006",
-                        "09.11.2025",
+                        DateUtils.getFutureDate(4),
                         "двое суток",
                         "grey",
                         "АльферовичДва"
@@ -79,16 +80,16 @@ public class OrderTest extends BaseTest {
         MainPage mainPage = new MainPage(driver);
         OrderPage orderPage = new OrderPage(driver);
 
-        // Шаг 1: Открыть главную страницу
+        // шаг 1: открыть главную страницу
         mainPage.open();
 
-        // Шаг 2: Нажать верхнюю кнопку "Заказать"
+        // шаг 2: нажать верхнюю кнопку "Заказать"
         mainPage.clickTopOrderButton();
 
-        // Шаг 3: Дождаться открытия формы заказа
+        // шаг 3: дождаться открытия формы заказа
         orderPage.waitForOrderFormLoaded();
 
-        // Шаг 4: Заполнить первую часть формы
+        // шаг 4: заполнить первую часть формы
         orderPage.fillFirstStep(
                 orderData.getName(),
                 orderData.getSurname(),
@@ -97,27 +98,27 @@ public class OrderTest extends BaseTest {
                 orderData.getPhone()
         );
 
-        // Шаг 5: Нажать "Далее" и перейти ко второму шагу
+        // шаг 5: Нажать "Далее" и перейти ко второму шагу
         orderPage.clickNextButton();
 
-        // Шаг 6: Дождаться открытия второго экрана
+        // шаг 6: Дождаться открытия второго экрана
         orderPage.waitForSecondStepLoaded();
 
-        // Шаг 7: Заполнить вторую часть формы
+        // шаг 7: Заполнить вторую часть формы
         orderPage.fillSecondStep(
                 orderData.getDate(),
-                orderData.getRentalPeriod(), // Исправлено: передаем rentalPeriod вместо color
+                orderData.getRentalPeriod(),
                 orderData.getColor(),
                 orderData.getComment()
         );
 
-        // Шаг 8: Нажать кнопку "Заказать" на втором экране
+        // шаг 8: Нажать кнопку "Заказать" на втором экране
         orderPage.clickOrderButton();
 
-        // Шаг 9: Дождаться модального окна подтверждения и нажать "Да"
+        // шаг 9: Дождаться модального окна подтверждения и нажать "Да"
         orderPage.confirmOrder();
 
-        // Шаг 10: Проверить успешное создание заказа
+        // шаг 10: Проверить успешное создание заказа
         assertTrue(orderPage.isOrderSuccess(),
                 "Должна отображаться кнопка 'Посмотреть статус' в сообщении об успешном заказе");
 
@@ -133,20 +134,20 @@ public class OrderTest extends BaseTest {
         MainPage mainPage = new MainPage(driver);
         OrderPage orderPage = new OrderPage(driver);
 
-        // Шаг 1: Открыть главную страницу
+        // шаг 1: Открыть главную страницу
         mainPage.open();
+        // шаг 2: Нажать соответствующую кнопку заказа
 
-        // Шаг 2: Нажать соответствующую кнопку заказа
         if (entryPoint == OrderEntryPoint.TOP) {
             mainPage.clickTopOrderButton();
         } else {
             mainPage.clickBottomOrderButton();
         }
 
-        // Шаг 3: Дождаться открытия формы заказа
+        // шаг 3: Дождаться открытия формы заказа
         orderPage.waitForOrderFormLoaded();
 
-        // Шаг 4: Заполнить первую часть формы
+        // шаг 4: Заполнить первую часть формы
         orderPage.fillFirstStep(
                 orderData.getName(),
                 orderData.getSurname(),
@@ -155,33 +156,34 @@ public class OrderTest extends BaseTest {
                 orderData.getPhone()
         );
 
-        // Шаг 5: Нажать "Далее" и перейти ко второму шагу
+        // шаг 5: Нажать "Далее" и перейти ко второму шагу
         orderPage.clickNextButton();
 
-        // Шаг 6: Дождаться открытия второго экрана
+        // шаг 6: Дождаться открытия второго экрана
         orderPage.waitForSecondStepLoaded();
 
-        // Шаг 7: Заполнить вторую часть формы
+        // шаг 7: Заполнить вторую часть формы
         orderPage.fillSecondStep(
                 orderData.getDate(),
-                orderData.getRentalPeriod(), // Исправлено: передаем rentalPeriod вместо color
+                orderData.getRentalPeriod(),
                 orderData.getColor(),
                 orderData.getComment()
         );
-        // Шаг 8: Нажать кнопку "Заказать" на втором экране
+
+        // шаг 8: Нажать кнопку "Заказать" на втором экране
         orderPage.clickOrderButton();
 
-        // Шаг 9: Дождаться модального окна подтверждения и нажать "Да"
+        // шаг 9: Дождаться модального окна подтверждения и нажать "Да"
         orderPage.confirmOrder();
 
-        // Шаг 10: Проверить успешное создание заказа
+        // шаг 10: Проверить успешное создание заказа
         assertTrue(orderPage.isOrderSuccess(),
-                "Должна отображаться кнопка 'Посмотреть статус' для точки входа: " + entryPoint);
+                "Должна отображаться кнопка 'Посмотреть статус' для " + entryPoint.getDescription());
 
         // Проверка текста кнопки
         String buttonText = orderPage.getSuccessButtonText();
         assertEquals("Посмотреть статус", buttonText,
-                "Текст кнопки должен быть 'Посмотреть статус' для точки входа: " + entryPoint);
+                "Текст кнопки должен быть 'Посмотреть статус' для " + entryPoint.getDescription());
     }
 
     @DisplayName("Проверка всех точек входа")
@@ -194,30 +196,30 @@ public class OrderTest extends BaseTest {
         // Используем тестовые данные
         OrderData orderData = new OrderData(
                 "Тест",
-                "Пользователь",
+                "Пользователев",
                 "ул. Тестовая, д. 69",
                 "Сокольники",
                 "+79179179001",
-                "10.11.2025",
+                DateUtils.getDateForOrder(),
                 "двое суток",
                 "black",
                 "АльферовичТри"
         );
 
-        // Шаг 1: Открыть главную страницу
+        // шаг 1: Открыть главную страницу
         mainPage.open();
 
-        // Шаг 2: Нажать соответствующую кнопку заказа
+        // шаг 2: Нажать соответствующую кнопку заказа
         if (entryPoint == OrderEntryPoint.TOP) {
             mainPage.clickTopOrderButton();
         } else {
             mainPage.clickBottomOrderButton();
         }
 
-        // Шаг 3: Дождаться открытия формы заказа
+        // шаг 3: Дождаться открытия формы заказа
         orderPage.waitForOrderFormLoaded();
 
-        // Шаг 4: Заполнить первую часть формы
+        // шаг 4: Заполнить первую часть формы
         orderPage.fillFirstStep(
                 orderData.getName(),
                 orderData.getSurname(),
@@ -226,27 +228,28 @@ public class OrderTest extends BaseTest {
                 orderData.getPhone()
         );
 
-        // Шаг 5: Нажать "Далее" и перейти ко второму шагу
+        // шаг 5: Нажать "Далее" и перейти ко второму шагу
         orderPage.clickNextButton();
 
-        // Шаг 6: Дождаться открытия второго экрана
+        // шаг 6: Дождаться открытия второго экрана
         orderPage.waitForSecondStepLoaded();
-        // Шаг 7: Заполнить вторую часть формы
+
+        // шаг 7: Заполнить вторую часть формы
         orderPage.fillSecondStep(
                 orderData.getDate(),
-                orderData.getRentalPeriod(), // Исправлено: передаем rentalPeriod вместо color
+                orderData.getRentalPeriod(),
                 orderData.getColor(),
                 orderData.getComment()
         );
 
-        // Шаг 8: Нажать кнопку "Заказать" на втором экране
+        // шаг 8: нажать кнопку "Заказать" на втором экране
         orderPage.clickOrderButton();
 
-        // Шаг 9: Дождаться модального окна подтверждения и нажать "Да"
+        // шаг 9: дождаться модального окна подтверждения и нажать "Да"
         orderPage.confirmOrder();
 
-        // Шаг 10: Проверить успешное создание заказа
+        // шаг 10: проверить успешное создание заказа
         assertTrue(orderPage.isOrderSuccess(),
-                "Должна отображаться кнопка 'Посмотреть статус' для точки входа: " + entryPoint);
+                "Должна отображаться кнопка 'Посмотреть статус' для " + entryPoint.getDescription());
     }
 }

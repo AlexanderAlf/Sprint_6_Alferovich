@@ -16,28 +16,28 @@ public class OrderPage {
     private final WebDriverWait wait;
 
     // Локаторы для первого экрана заказа
-    private final By firstNameField = By.xpath("/html/body/div/div/div[2]/div[2]/div[1]/input");
-    private final By lastNameField = By.xpath("/html/body/div/div/div[2]/div[2]/div[2]/input");
-    private final By addressField = By.xpath("/html/body/div/div/div[2]/div[2]/div[3]/input");
-    private final By metroStationField = By.xpath("/html/body/div/div/div[2]/div[2]/div[4]/div/div/input");
-    private final By phoneField = By.xpath("/html/body/div/div/div[2]/div[2]/div[5]/input");
-    private final By nextButton = By.xpath("/html/body/div/div/div[2]/div[3]/button");
+    private final By firstNameField = By.xpath("//input[@placeholder='* Имя']");
+    private final By lastNameField = By.xpath("//input[@placeholder='* Фамилия']");
+    private final By addressField = By.xpath("//input[@placeholder='* Адрес: куда привезти заказ']");
+    private final By metroStationField = By.xpath("//input[@placeholder='* Станция метро']");
+    private final By phoneField = By.xpath("//input[@placeholder='* Телефон: на него позвонит курьер']");
+    private final By nextButton = By.xpath("//button[text()='Далее']");
 
     // Локаторы для второго экрана заказа
-    private final By deliveryDateField = By.xpath("/html/body/div/div/div[2]/div[2]/div[1]/div/div/input");
-    private final By calendarDate = By.xpath("/html/body/div/div/div[2]/div[2]/div[1]/div[2]/div[2]/div/div/div[2]/div[2]/div[2]/div[6]");
-    private final By rentalPeriodField = By.xpath("/html/body/div/div/div[2]/div[2]/div[2]/div/div[1]");
-    private final By rentalPeriodOption = By.xpath("/html/body/div/div/div[2]/div[2]/div[2]/div[2]/div[2]");
-    private final By blackColorCheckbox = By.xpath("/html/body/div/div/div[2]/div[2]/div[3]/label[1]/input");
-    private final By greyColorCheckbox = By.xpath("/html/body/div/div/div[2]/div[2]/div[3]/label[2]/input");
-    private final By commentField = By.xpath("/html/body/div/div/div[2]/div[2]/div[4]/input");
-    private final By orderButton = By.xpath("/html/body/div/div/div[2]/div[3]/button[2]");
+    private final By deliveryDateField = By.xpath("//input[@placeholder='* Когда привезти самокат']");
+    private final By calendarDate = By.xpath("//div[contains(@class, 'react-datepicker__day--selected') or contains(@class, 'react-datepicker__day--keyboard-selected')]");
+    private final By rentalPeriodField = By.xpath("//div[text()='* Срок аренды']");
+    private final By rentalPeriodOption = By.xpath("//div[text()='двое суток']");
+    private final By blackColorCheckbox = By.xpath("//input[@id='black']");
+    private final By greyColorCheckbox = By.xpath("//input[@id='grey']");
+    private final By commentField = By.xpath("//input[@placeholder='Комментарий для курьера']");
+    private final By orderButton = By.xpath("//div[contains(@class, 'Order_Buttons')]//button[text()='Заказать']");
 
     // Локаторы для модального окна подтверждения (кнопка "Да", где модалка "Вы уверены?")
-    private final By confirmYesButton = By.xpath("/html/body/div/div/div[2]/div[5]/div[2]/button[2]");
+    private final By confirmYesButton = By.xpath("//button[text()='Да']");
 
-    // Локатор для успешного заказа (кнопка "Посмотреть статус заказа")
-    private final By successOrderButton = By.xpath("/html/body/div/div/div[2]/div[5]/div[2]/button");
+    // Локатор для успешного заказа (кнопка "Посмотреть статус заказа" - доступна, кликабельна)
+    private final By successOrderButton = By.xpath("//button[text()='Посмотреть статус']");
 
     public OrderPage(WebDriver driver) {
         this.driver = driver;
@@ -120,7 +120,7 @@ public class OrderPage {
             }
         }
 
-        // комментарий
+        // поле "Комментарий"
         WebElement commentElement = driver.findElement(commentField);
         commentElement.clear();
         commentElement.sendKeys(comment);
@@ -132,8 +132,13 @@ public class OrderPage {
     }
 
     public void confirmOrder() {
-        WebElement confirmBtn = wait.until(ExpectedConditions.elementToBeClickable(confirmYesButton));
-        confirmBtn.click();
+        // Проверяем, что модалка отобразилась перед подтверждением
+        if (isConfirmationModalDisplayed()) {
+            WebElement confirmBtn = wait.until(ExpectedConditions.elementToBeClickable(confirmYesButton));
+            confirmBtn.click();
+        } else {
+            throw new IllegalStateException("Модальное окно подтверждения не отобразилось");
+        }
     }
 
     public boolean isOrderSuccess() {
@@ -151,7 +156,7 @@ public class OrderPage {
     }
 
     // Метод для проверки модалки подтверждения
-    private final By confirmationModal = By.xpath("/html/body/div/div/div[2]/div[5]/div[2]");
+    private final By confirmationModal = By.xpath("//div[contains(@class, 'Order_Modal__YZ-d3')]");
 
     public boolean isConfirmationModalDisplayed() {
         try {
